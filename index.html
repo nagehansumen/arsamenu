@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fbfaf6" />
+    <meta name="description" content="Arsa Coffee · Drink · Dessert online menu." />
+    <title>arsa · Coffee Drink Dessert Menu</title>
+
+    <style>
+      @font-face {
+        font-family: "Eyesome Script";
+        src: url("./Eyesome Script.otf") format("opentype");
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Eyesome Regular";
+        src: url("./Eyesome Regular.otf") format("opentype");
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Boston Angel";
+        src: url("./Boston Angel Light.otf") format("opentype");
+        font-display: swap;
+      }
+
+      :root {
+        --paper: #fbfaf6;
+        --paper-soft: #f4f2eb;
+        --ink: #151515;
+        --olive: #6f7b57;
+        --muted: #6d715f;
+        --line: rgba(111, 123, 87, 0.22);
+        --shadow: 0 18px 45px rgba(67, 72, 52, 0.09);
+        --radius-xl: 28px;
+        --radius-lg: 20px;
+        --body-font: "Boston Angel", "Times New Roman", serif;
+        --display-font: "Eyesome Script", "Brush Script MT", cursive;
+        --meta-font: "Eyesome Regular", "Helvetica Neue", Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--body-font);
+        font-size: 17px;
+        line-height: 1.45;
+        letter-spacing: 0.01em;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at top right, rgba(111, 123, 87, 0.08), transparent 28rem),
+          linear-gradient(rgba(111, 123, 87, 0.032) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(111, 123, 87, 0.025) 1px, transparent 1px);
+        background-size: auto, 44px 44px, 44px 44px;
+        opacity: 0.58;
+        z-index: -1;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .site {
+        width: min(100%, 520px);
+        min-height: 100vh;
+        margin: 0 auto;
+        background: rgba(251, 250, 246, 0.9);
+        border-left: 1px solid rgba(111, 123, 87, 0.12);
+        border-right: 1px solid rgba(111, 123, 87, 0.12);
+      }
+
+      .hero {
+        min-height: 50vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 58px 20px 42px;
+        text-align: center;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .hero-logo {
+        width: 235px;
+        max-width: 82%;
+        opacity: 0.96;
+      }
+
+      .hero-title {
+        margin: 0;
+        color: var(--ink);
+        font-family: var(--display-font);
+        font-weight: 400;
+        font-size: clamp(78px, 20vw, 124px);
+        line-height: 0.78;
+        letter-spacing: -0.05em;
+      }
+
+      .category-nav-wrap {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        padding: 10px 0;
+        background: rgba(251, 250, 246, 0.88);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .category-nav {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 0 16px;
+        scrollbar-width: none;
+      }
+
+      .category-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .category-nav a {
+        flex: 0 0 auto;
+        padding: 9px 13px 8px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(244, 242, 235, 0.72);
+        color: var(--olive);
+        font-family: var(--meta-font);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      main {
+        padding: 22px 14px 48px;
+      }
+
+      .menu-card {
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 18px;
+        padding: 26px 18px 22px;
+        background: rgba(255, 255, 251, 0.78);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow);
+      }
+
+      .card-kicker {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 8px;
+        color: var(--olive);
+        font-family: var(--meta-font);
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      .card-kicker span:last-child {
+        opacity: 0.72;
+      }
+
+      .section-title {
+        margin: 0 0 22px;
+        color: var(--olive);
+        font-family: var(--display-font);
+        font-weight: 400;
+        font-size: 56px;
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+      }
+
+      .items {
+        display: grid;
+        gap: 14px;
+      }
+
+      .item {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 14px;
+        align-items: start;
+      }
+
+      .item-name {
+        margin: 0;
+        font-size: 19px;
+        line-height: 1.12;
+      }
+
+      .item-desc {
+        margin: 7px 0 0;
+        color: var(--olive);
+        font-size: 15px;
+        line-height: 1.38;
+      }
+
+      .price {
+        min-width: 52px;
+        text-align: right;
+        font-family: var(--meta-font);
+        font-size: 14px;
+        letter-spacing: 0.18em;
+        white-space: nowrap;
+      }
+
+      .subgroup {
+        margin-top: 24px;
+      }
+
+      .subgroup:first-child {
+        margin-top: 0;
+      }
+
+      .subgroup-title {
+        margin: 0 0 13px;
+        color: var(--olive);
+        font-family: var(--meta-font);
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .options-panel {
+        margin-top: 24px;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: rgba(244, 242, 235, 0.64);
+      }
+
+      .options-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .option-label {
+        margin: 0 0 5px;
+        color: var(--olive);
+        font-family: var(--meta-font);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .option-value {
+        margin: 0;
+        font-size: 16px;
+      }
+
+      .extras-list {
+        display: grid;
+        gap: 7px;
+        margin-top: 15px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+      }
+
+      .extra-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        color: var(--muted);
+      }
+
+      .matrix {
+        display: grid;
+        gap: 14px;
+      }
+
+      .matrix-head,
+      .matrix-row {
+        display: grid;
+        grid-template-columns: 1fr 54px 54px;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .matrix-head {
+        color: var(--olive);
+        font-family: var(--meta-font);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .matrix-row .price {
+        min-width: auto;
+        text-align: center;
+      }
+
+      .note-card {
+        margin: 22px 2px 0;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        color: var(--muted);
+        background: var(--paper-soft);
+        font-family: var(--meta-font);
+        font-size: 12px;
+        line-height: 1.65;
+        letter-spacing: 0.04em;
+      }
+
+      .back-cover {
+        position: relative;
+        overflow: hidden;
+        min-height: 68vh;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding: 32px 18px 46px;
+        border-top: 1px solid var(--line);
+      }
+
+      .back-cover::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(
+          to top,
+          rgba(251, 250, 246, 0.2),
+          rgba(251, 250, 246, 0.88)
+        );
+      }
+
+      .back-art {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center bottom;
+        opacity: 0.42;
+        filter: saturate(0.8);
+      }
+
+      .back-logo {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        color: var(--olive);
+      }
+
+      .back-logo img {
+        width: 150px;
+        margin: 0 auto 12px;
+        opacity: 0.92;
+      }
+
+      .back-logo p {
+        margin: 0;
+        font-family: var(--meta-font);
+        font-size: 11px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+
+      @media (min-width: 760px) {
+        .site {
+          width: min(100%, 720px);
+        }
+
+        .hero {
+          min-height: 460px;
+          padding-left: 34px;
+          padding-right: 34px;
+        }
+
+        main {
+          padding-left: 22px;
+          padding-right: 22px;
+        }
+
+        .menu-card {
+          padding: 34px 34px 28px;
+        }
+
+        .section-title {
+          font-size: 68px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="site">
+      <section class="hero" id="top">
+        <div class="hero-inner">
+          <img class="hero-logo" src="./arsa-logo.png" alt="arsa Coffee Drink Dessert" />
+          <h1 class="hero-title">Menu</h1>
+        </div>
+      </section>
+
+      <nav class="category-nav-wrap" aria-label="Menu categories">
+        <div class="category-nav" id="categoryNav"></div>
+      </nav>
+
+      <main id="menuRoot"></main>
+
+      <section class="back-cover" aria-label="Back cover">
+        <img class="back-art" src="./arsa-building.jpg" alt="" />
+        <div class="back-logo">
+          <img src="./arsa-logo.png" alt="arsa" />
+          <p>Coffee · Drink · Dessert</p>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const sections = [
+        {
+          id: "hot-coffee",
+          title: "Hot Coffee",
+          options: true,
+          items: [
+            { name: "Espresso", price: "130 / 145" },
+            { name: "Americano", price: "160" },
+            { name: "Flat White", price: "190" },
+            { name: "Cortado", price: "180" },
+            { name: "Cappuccino", price: "200" },
+            { name: "Latte", price: "180" },
+            { name: "Mocha", price: "190" },
+            { name: "White Chocolate Mocha", price: "190" },
+            { name: "Caramel Mocha", price: "190" },
+            { name: "Macchiato", price: "180" },
+            { name: "Caramel Macchiato", price: "190" },
+            { name: "Affogato", price: "250" }
+          ]
+        },
+        {
+          id: "iced-coffee",
+          title: "Iced Coffee",
+          options: true,
+          items: [
+            { name: "Iced Americano", price: "170" },
+            { name: "Aeroccino", price: "185" },
+            { name: "Flat White", price: "200" },
+            { name: "Iced Cappuccino", price: "230" },
+            { name: "Iced Latte", price: "190" },
+            { name: "Iced Mocha", price: "210" },
+            { name: "Iced White Chocolate Mocha", price: "210" },
+            { name: "Iced Caramel Mocha", price: "210" }
+          ]
+        },
+        {
+          id: "hot-drinks",
+          title: "Hot Drinks",
+          items: [
+            { name: "Chai Tea Latte", price: "200" },
+            { name: "Hot Chocolate", price: "240" },
+            { name: "Jasmine Green Tea", price: "180" },
+            { name: "Winter Tea", price: "180" },
+            { name: "Mint Lemon Tea", price: "180" },
+            { name: "Chamomile Tea", price: "180" },
+            { name: "Hibiscus Tea", price: "200" }
+          ]
+        },
+        {
+          id: "cold-drinks",
+          title: "Cold Drinks",
+          items: [
+            { name: "Lemonade", price: "200" },
+            { name: "Strawberry Lemonade", price: "220" },
+            { name: "Hibiscus Lemonade", price: "250" },
+            { name: "Hibiscus", price: "220" },
+            { name: "Cool Lime", price: "220" },
+            { name: "Fresh Orange Juice", price: "230" },
+            { name: "Frozen", desc: "Mango / Green Apple / Watermelon", price: "250" },
+            { name: "Milkshake", desc: "Vanilla / Chocolate / Strawberry", price: "230" },
+            { name: "Churchill", price: "125" },
+            { name: "Sparkling Water", price: "120" },
+            { name: "Water", price: "50" }
+          ]
+        },
+        {
+          id: "brewed",
+          title: "Brewed",
+          items: [
+            { name: "Tea", price: "40" },
+            { name: "Turkish Coffee - Kıvrak", price: "140 / 170" },
+            { name: "Turkish Coffee - Mehmet Efendi", price: "140 / 170" },
+            { name: "Filter Coffee", price: "160" },
+            { name: "V60", price: "250" },
+            { name: "Cold Brew", price: "155" }
+          ]
+        },
+        {
+          id: "matcha",
+          title: "Matcha",
+          type: "matrix",
+          rows: [
+            { name: "Matcha Latte", hot: "270", iced: "270" },
+            { name: "Vanilla Matcha Latte", hot: "325", iced: "325" },
+            { name: "Strawberry Matcha Latte", hot: "", iced: "325" },
+            { name: "Banana Matcha Latte", hot: "", iced: "380" }
+          ]
+        },
+        {
+          id: "healthy",
+          title: "Healthy",
+          groups: [
+            {
+              title: "Detox Water",
+              items: [
+                { name: "Pure Green Detox", desc: "Cucumber + Lemon + Mint", price: "250" },
+                { name: "Tropical Detox", desc: "Pineapple + Orange + Ginger", price: "280" }
+              ]
+            },
+            {
+              title: "Detox Shot",
+              items: [
+                { name: "Energy Shot", desc: "Orange, Lemon, Ginger", price: "220" },
+                { name: "Glow Shot", desc: "Cucumber, Lemon, Parsley, Green Apple", price: "220" },
+                { name: "Retinol Shot", desc: "Carrot, Lemon, Orange, Ginger", price: "220" }
+              ]
+            },
+            {
+              title: "Protein Shake",
+              items: [
+                {
+                  name: "Protein Shake",
+                  desc: "Peanut Butter - Milk - Ice - Protein Powder",
+                  price: "350"
+                }
+              ],
+              after: "flavor"
+            }
+          ]
+        },
+        {
+          id: "bowl",
+          title: "Bowl",
+          groups: [
+            {
+              title: "Bowl",
+              items: [
+                {
+                  name: "High Protein Bowl",
+                  desc: "Yogurt, Protein Powder, Banana. Banana or Red Berries, Granola, Coconut, Hazelnut Butter.",
+                  price: "500"
+                },
+                {
+                  name: "Tropical Bowl",
+                  desc: "Yogurt, Raspberry, Blackberry, Strawberry, Honey. Blueberry, Granola, Coconut, Hazelnut Butter, Strawberry.",
+                  price: "450"
+                }
+              ]
+            }
+          ]
+        }
+      ];
+
+      function formatPrice(value) {
+        return value ? value : "—";
+      }
+
+      function renderNav() {
+        const nav = document.getElementById("categoryNav");
+        nav.innerHTML = sections
+          .map((section) => `<a href="#${section.id}">${section.title}</a>`)
+          .join("");
+      }
+
+      function renderItems(items) {
+        return `
+          <div class="items">
+            ${items
+              .map(
+                (item) => `
+                  <div class="item">
+                    <div>
+                      <p class="item-name">${item.name}</p>
+                      ${item.desc ? `<p class="item-desc">${item.desc}</p>` : ""}
+                    </div>
+                    <div class="price">${formatPrice(item.price)}</div>
+                  </div>
+                `
+              )
+              .join("")}
+          </div>
+        `;
+      }
+
+      function renderOptions() {
+        return `
+          <div class="options-panel">
+            <div class="options-grid">
+              <div>
+                <p class="option-label">Milk Options</p>
+                <p class="option-value">Almond / Oat</p>
+              </div>
+              <div>
+                <p class="option-label">Syrup Options</p>
+                <p class="option-value">Vanilla / Caramel / Hazelnut</p>
+              </div>
+            </div>
+
+            <div class="extras-list" aria-label="Extras">
+              <div class="extra-row"><span>Extra Syrup</span><span>+50</span></div>
+              <div class="extra-row"><span>Extra Milk</span><span>+50</span></div>
+              <div class="extra-row"><span>Extra Espresso</span><span>+70</span></div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderFlavorOption() {
+        return `
+          <div class="options-panel">
+            <div>
+              <p class="option-label">Flavor Options</p>
+              <p class="option-value">Banana / Chocolate</p>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderMatrix(section) {
+        return `
+          <div class="matrix">
+            <div class="matrix-head">
+              <span></span>
+              <span>Hot</span>
+              <span>Iced</span>
+            </div>
+
+            ${section.rows
+              .map(
+                (row) => `
+                  <div class="matrix-row">
+                    <p class="item-name">${row.name}</p>
+                    <div class="price">${formatPrice(row.hot)}</div>
+                    <div class="price">${formatPrice(row.iced)}</div>
+                  </div>
+                `
+              )
+              .join("")}
+          </div>
+        `;
+      }
+
+      function renderSection(section, index) {
+        const itemCount =
+          section.items?.length ||
+          section.rows?.length ||
+          section.groups?.reduce((sum, group) => sum + group.items.length, 0) ||
+          0;
+
+        const content =
+          section.type === "matrix"
+            ? renderMatrix(section)
+            : section.groups
+              ? section.groups
+                  .map(
+                    (group) => `
+                      <div class="subgroup">
+                        <h3 class="subgroup-title">${group.title}</h3>
+                        ${renderItems(group.items)}
+                        ${group.after === "flavor" ? renderFlavorOption() : ""}
+                      </div>
+                    `
+                  )
+                  .join("")
+              : renderItems(section.items);
+
+        return `
+          <section class="menu-card" id="${section.id}">
+            <div class="card-kicker">
+              <span>${String(index + 2).padStart(2, "0")}</span>
+              <span>${itemCount} ${itemCount === 1 ? "item" : "items"}</span>
+            </div>
+
+            <h2 class="section-title">${section.title}</h2>
+
+            ${content}
+
+            ${section.options ? renderOptions() : ""}
+          </section>
+        `;
+      }
+
+      function renderMenu() {
+        const root = document.getElementById("menuRoot");
+        root.innerHTML =
+          sections.map((section, index) => renderSection(section, index)).join("") +
+          `<div class="note-card">Prices are listed in Turkish Lira. Product availability and pricing may change seasonally.</div>`;
+      }
+
+      renderNav();
+      renderMenu();
+    </script>
+  </body>
+</html>
